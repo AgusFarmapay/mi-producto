@@ -3,7 +3,7 @@ created: 2026-12-19 16:22
 opportunity: aprobacion-conjunta-fuera-de-plataforma
 status: chosen
 chosen: multifirma-n-de-m
-tests:
+tests: product/tests/2026-12-19-1637-aprobacion-conjunta-fuera-de-plataforma.md
 ---
 
 # Soluciones para: Aprobación conjunta fuera de la plataforma
