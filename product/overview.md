@@ -26,3 +26,6 @@ Ordenadas por impacto × incertidumbre. La primera es la próxima a atacar.
 4. [product] [value] La necesidad va más allá de las grandes cadenas: además de ese ≈20% de las personas jurídicas (≈185, estimación; señal informal de charlas entre ejecutivos comerciales y gerencias, sin pedido formal), buena parte de las otras ≈738 usa firma conjunta y adoptaría el multifirma.
 5. [product] [viability] Se ofrece sin costo y se paga con retención y volumen: las grandes cadenas que lo pidieron operarían más, o dejarían de considerar irse.
 6. [product] [value] Una parte relevante de los firmantes va a seguir prefiriendo el portal aunque exista la app, así que ambos canales tienen que convivir.
+7. [feature: multifirma-n-de-m] [value] En las cadenas, cuando un pago a droguería exige N de M, el último firmante aprueba antes del corte horario en la mayoría de los pagos.
+8. [feature: multifirma-n-de-m] [viability] Las cadenas que pidieron el multifirma lo activan y pasan a Farmapay pagos que hoy salen por el banco con firma conjunta.
+9. [feature: multifirma-n-de-m] [feasibility] El esquema N de M y la app pueden convivir con el token/OTP actual, sin modificarlo y sin duplicar el alta.

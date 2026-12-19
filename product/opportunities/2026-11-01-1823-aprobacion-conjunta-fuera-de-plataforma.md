@@ -67,5 +67,5 @@ Para la comparación de soluciones: las creencias sobre la app como reemplazo de
 
 ## Candidate ideas (not evaluated)
 
-- App de Farmapay como canal alternativo de acceso, que reutiliza las credenciales y la validación de dispositivos del Portal.
-- Esquema de firmas N de M para aprobar operaciones, disponible en el Portal y en la app, que convive con el token/OTP.
+- App de Farmapay como canal alternativo de acceso, que reutiliza las credenciales y la validación de dispositivos del Portal. — `chosen` (unida al multifirma como A1) · [soluciones](product/solutions/2026-12-19-1622-aprobacion-conjunta-fuera-de-plataforma.md)
+- Esquema de firmas N de M para aprobar operaciones, disponible en el Portal y en la app, que convive con el token/OTP. — `chosen` (A1, para testear) · [soluciones](product/solutions/2026-12-19-1622-aprobacion-conjunta-fuera-de-plataforma.md)
