@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprobación de pago - prueba</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#dfe3ea; --ok:#1f7a4d; --no:#a33a2b; --warn:#fff4d6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:#f5f6f8; }
+  main { max-width:440px; margin:0 auto; padding:20px 16px 40px; }
+  .aviso { background:var(--warn); border:1px solid #f0dca0; border-radius:10px; padding:10px 12px; font-size:14px; line-height:1.4; }
+  .ejemplo { background:#ffe2e2; border-color:#f3b4b4; margin-bottom:10px; font-weight:600; }
+  h1 { font-size:20px; margin:18px 0 4px; }
+  .sub { color:var(--muted); font-size:14px; margin:0 0 16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .fila { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); font-size:15px; }
+  .fila:last-child { border-bottom:0; }
+  .fila span:first-child { color:var(--muted); }
+  .fila span:last-child { text-align:right; font-weight:600; }
+  .monto { font-size:26px; font-weight:700; margin:4px 0 10px; }
+  .corte { margin-top:14px; font-size:15px; }
+  textarea { width:100%; margin-top:14px; min-height:64px; border:1px solid var(--line); border-radius:10px; padding:10px; font:inherit; font-size:15px; }
+  .botones { display:flex; gap:10px; margin-top:14px; }
+  button { flex:1; border:0; border-radius:10px; padding:14px; font-size:16px; font-weight:700; color:#fff; cursor:pointer; }
+  .aprobar { background:var(--ok); } .rechazar { background:var(--no); }
+  .hecho { display:none; text-align:center; padding:28px 8px; }
+  .hecho p { color:var(--muted); line-height:1.5; }
+</style>
+</head>
+<body>
+<main>
+  <div id="ejemplo" class="aviso ejemplo" hidden>EJEMPLO: datos ficticios. Este enlace no tiene un pago cargado.</div>
+  <div class="aviso">Esta aprobación es parte de una prueba de Farmapay. <strong>No mueve dinero:</strong> el pago sigue su curso habitual con la aprobación del titular.</div>
+
+  <section id="formulario">
+    <h1>Pago pendiente de tu aprobación</h1>
+    <p class="sub">Pago <span id="pid"></span></p>
+    <div class="card">
+      <div class="monto" id="monto"></div>
+      <div class="fila"><span>Droguería</span><span id="drog"></span></div>
+      <div class="fila"><span>Facturas incluidas</span><span id="fact"></span></div>
+      <div class="fila"><span>Pago anterior a esta droguería</span><span id="ant"></span></div>
+    </div>
+    <p class="corte">Corte de la droguería: <strong id="corte"></strong></p>
+    <textarea id="coment" placeholder="Comentario (opcional)"></textarea>
+    <div class="botones">
+      <button class="rechazar" onclick="responder('RECHAZADO')">Rechazar</button>
+      <button class="aprobar" onclick="responder('APROBADO')">Aprobar</button>
+    </div>
+  </section>
+
+  <section id="hecho" class="hecho">
+    <h1 id="hechoTitulo"></h1>
+    <p>Se abrió WhatsApp con tu respuesta. <strong>Enviá el mensaje</strong> para que quede registrada.</p>
+    <p>Si WhatsApp no se abrió, respondé al mensaje donde recibiste este enlace con la palabra <strong id="palabra"></strong>.</p>
+  </section>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const demo = !q.get('id');
+  const d = {
+    id: q.get('id') || 'EJ-000',
+    drog: q.get('drog') || 'Droguería Ejemplo SA',
+    monto: q.get('monto') || '12500000',
+    fact: q.get('fact') || 'A-0001-00012345, A-0001-00012346',
+    ant: q.get('ant') || '11800000',
+    corte: q.get('corte') || '12:00',
+    tel: q.get('tel') || ''
+  };
+  const pesos = v => isNaN(Number(v)) ? v : '$ ' + Number(v).toLocaleString('es-AR');
+  if (demo) document.getElementById('ejemplo').hidden = false;
+  document.getElementById('pid').textContent = d.id;
+  document.getElementById('monto').textContent = pesos(d.monto);
+  document.getElementById('drog').textContent = d.drog;
+  document.getElementById('fact').textContent = d.fact.split(',').map(s => s.trim()).join(' · ');
+  document.getElementById('ant').textContent = pesos(d.ant);
+  document.getElementById('corte').textContent = d.corte + ' h';
+
+  function responder(r) {
+    const c = document.getElementById('coment').value.trim();
+    const hora = new Date().toLocaleTimeString('es-AR', {hour:'2-digit', minute:'2-digit'});
+    const txt = `${r} pago ${d.id} (${hora})` + (c ? ` - ${c}` : '');
+    document.getElementById('formulario').style.display = 'none';
+    document.getElementById('hecho').style.display = 'block';
+    document.getElementById('hechoTitulo').textContent = r === 'APROBADO' ? 'Aprobaste el pago' : 'Rechazaste el pago';
+    document.getElementById('palabra').textContent = r === 'APROBADO' ? 'APROBADO' : 'RECHAZADO';
+    if (d.tel) location.href = 'https://wa.me/' + d.tel.replace(/\D/g,'') + '?text=' + encodeURIComponent(txt);
+  }
+</script>
+</body>
+</html>

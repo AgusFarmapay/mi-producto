@@ -1,0 +1,2 @@
+pago_id,cadena,droguería,hora_listo,hora_envio_enlace,horario_corte,hora_respuesta,respuesta,comentario,hora_pago_real,antes_del_corte,demora_operador_mayor_10_min,procedencia
+EJ-01 (EJEMPLO - borrar),C1,Droguería Ejemplo SA,2027-02-08 09:05,2027-02-08 09:09,12:00,2027-02-08 11:42,Aprobar,,2027-02-08 10:15,sí,no,real

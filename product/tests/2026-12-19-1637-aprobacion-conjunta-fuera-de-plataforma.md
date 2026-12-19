@@ -2,7 +2,7 @@
 created: 2026-12-19 16:37
 opportunity: aprobacion-conjunta-fuera-de-plataforma
 solutions: product/solutions/2026-12-19-1622-aprobacion-conjunta-fuera-de-plataforma.md
-status: designed
+status: ready
 ---
 
 # Tests de solución para: Aprobación conjunta fuera de la plataforma
@@ -13,7 +13,7 @@ Está en test A1, multifirma N de M en el portal y la app. La evidencia sobre el
 
 ## T1. multifirma-n-de-m: segunda aprobación antes del corte
 
-- **Test status:** designed
+- **Test status:** ready
 - **Designed:** 2026-12-19
 - **Belief under test:** "En las cadenas, cuando un pago a droguería exige N de M, el último firmante aprueba antes del corte horario en la mayoría de los pagos." (product/overview.md, creencia 7)
 - **Risk:** [value]
@@ -26,7 +26,7 @@ Está en test A1, multifirma N de M en el portal y la app. La evidencia sobre el
   5. Al cierre, una charla de 15 minutos con cada cofirmante sobre los pagos que rechazó o aprobó tarde (para entender, no para medir).
 - **With whom:** 4 cadenas (6 o más sucursales) con firma conjunta: titular, cofirmante y la persona de administración que prepara los pagos. Reclutamiento: los opt-ins de la encuesta que son cadenas con firma conjunta, priorizando a quienes no reportaron demoras (contradicen la creencia), y las cadenas que pidieron el multifirma, vía ejecutivos comerciales. Las tres personas de cada cadena dan su consentimiento.
 - **Material needed:** una página por pago, abierta desde un enlace, sin login ni app, que muestre: droguería, monto, facturas incluidas, monto del pago anterior a esa droguería, horario de corte; botones Aprobar y Rechazar (con comentario opcional); registra la hora de la respuesta. Una planilla de captura por pago: cadena, droguería, hora en que el pago estuvo listo, hora de envío del enlace, horario de corte, hora y tipo de respuesta, comentario, hora en que salió el pago real. Queda afuera a propósito: login, OTP, instalar una app, configuración del esquema N de M, notificaciones push, más de un cofirmante por pago.
-- **Material:**
+- **Material:** product/tests/materials/t1-multifirma-n-de-m/
 - **Duration:** 2 semanas de pagos, más una semana para reclutar y acordar los horarios de corte.
 - **Signal and threshold:** porcentaje de pagos a droguería en los que el cofirmante aprueba antes del corte, sobre un mínimo de 30 pagos en al menos 3 cadenas. Umbral: **80% o más**. Un enlace sin respuesta antes del corte cuenta como "no llegó"; un rechazo no cuenta en contra del umbral, pero se registra y se analiza aparte.
 - **Decision rule:** continue si el 80% o más llega antes del corte · change si llega entre el 50% y el 79% (multifirma solo para pagos que no son a droguería o superan un monto, y los pagos operativos vuelven a A2, delegación con usuario propio, que se testea aparte) · discard para los pagos a droguería si llega menos del 50%. Si hay menos de 30 pagos o menos de 3 cadenas, el resultado es `inconclusive` y se extiende una semana.
