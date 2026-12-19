@@ -35,8 +35,27 @@ Está en test A1, multifirma N de M en el portal y la app. La evidencia sobre el
 
 ## Resultados
 
-{Lo agrega /analyze-solution-tests.}
+### T1, ensayo sintético (2026-12-19)
+
+- **Fuente:** notas/ensayo/tests/t1-segunda-aprobacion-antes-del-corte-resultados.md (simulación de la corrida 2027-02-22 a 2027-03-05)
+- **Procedencia:** synthetic. Es un ensayo: sirve para corregir el test, no es evidencia sobre el segmento y no mueve ninguna creencia.
+- **Con quién y cuántos:** 4 cadenas, 30 pagos a droguería registrados. 1 rechazo (C2-05), que se excluye del cálculo según el guion: quedan 29 pagos.
+- **Observado:** 21 de 29 pagos aprobados antes del corte (72,4%). Por cadena: C1 5 de 9, C2 9 de 10, C3 6 de 7, C4 1 de 3.
+- **Lecturas alternativas, ninguna llega al 80%:**
+  - C1-05 (respuesta recibida 12:02, el texto decía 11:59) contado como a tiempo: 22 de 29 (75,9%). El guion fija que vale la hora de recepción, así que se cuenta como tarde.
+  - Sin C3, que tiene 5 sucursales y queda fuera del segmento: 15 de 22 (68,2%), en 3 cadenas.
+  - Sin C4, que dejó de enviar pagos el 2027-02-26: 20 de 26 (76,9%), en 3 cadenas.
+- **Cortes que aparecen al cruzar:** los viernes solo 2 de 7 pagos llegaron a tiempo; con corte a las 12:00, 6 de 11. Las dos cadenas más lentas (C1, C4) son las de los cofirmantes que más elogiaron la prueba; el más rápido (C2) fue el más escéptico, y su único rechazo marcó una nota de crédito sin descontar en un pago que salió igual.
+- **Resultado:** `inconclusive`. Con los rechazos excluidos hay 29 pagos, menos que el mínimo de 30 del diseño. Contando las filas (30), el 72,4% queda por debajo del umbral, en la franja de `change`.
+- **Decisión:** ninguna sobre la alternativa: es un ensayo. Según la regla, una corrida real con este resultado se extendería una semana.
+
+**Qué corregir antes de la corrida real:**
+1. Aclarar en el diseño si los rechazos cuentan para el mínimo de 30 pagos (el diseño y el guion dejan lugar a dos lecturas).
+2. Verificar en el reclutamiento la cantidad de sucursales (C3 tenía 5).
+3. Reclutar 5 cadenas en lugar de 4 y hacer un control con administración al segundo día, para que un abandono como el de C4 no deje la corrida bajo el mínimo.
+4. Arreglar el botón de WhatsApp en iPhone, o mostrar el id del pago en la página para que la respuesta a mano lo incluya (C3-01 llegó sin id).
+5. Pedir la hora del pago real en el mismo momento del aviso, no al final del día (faltó en 3 pagos).
 
 ## Decisión
 
-{Lo agrega /analyze-solution-tests.}
+Pendiente de la corrida real. El ensayo sintético no decide sobre A1.
