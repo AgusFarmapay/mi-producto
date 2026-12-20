@@ -38,6 +38,7 @@ Criterios de aceptación:
 - [ ] El titular puede definir N (firmas requeridas) y M (firmantes habilitados) para su sociedad.
 - [ ] Cada firmante habilitado tiene su propio usuario; no se puede habilitar a alguien sin usuario.
 - [ ] No se puede guardar un esquema con N mayor que M.
+- [ ] El titular puede cargar el horario de corte de cada droguería con la que opera; si una droguería no tiene horario cargado, la pantalla de aprobación lo indica.
 - [ ] Sumar un firmante reutiliza el alta y el token/OTP actuales, sin un segundo proceso de alta.
 - [ ] Una sociedad que no configura el esquema sigue aprobando con una sola firma, sin cambios.
 
