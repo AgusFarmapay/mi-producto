@@ -29,3 +29,4 @@ Ordenadas por impacto × incertidumbre. La primera es la próxima a atacar.
 7. [feature: multifirma-n-de-m] [value] En las cadenas, cuando un pago a droguería exige N de M, el último firmante aprueba antes del corte horario en la mayoría de los pagos.
 8. [feature: multifirma-n-de-m] [viability] Las cadenas que pidieron el multifirma lo activan y pasan a Farmapay pagos que hoy salen por el banco con firma conjunta.
 9. [feature: multifirma-n-de-m] [feasibility] El esquema N de M y la app pueden convivir con el token/OTP actual, sin modificarlo y sin duplicar el alta.
+10. [feature: multifirma-n-de-m] [usability] Los firmantes con alfabetización técnica baja, como Rubén Quiroga, pueden aprobar desde el portal o la app sin ayuda.
